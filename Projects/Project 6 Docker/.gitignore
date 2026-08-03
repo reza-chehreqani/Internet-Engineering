@@ -1,0 +1,10 @@
+.env
+
+article-sharing-api/target/
+
+article-sharing-web/node_modules/
+article-sharing-web/dist/
+
+.idea/
+*.iml
+.DS_Store

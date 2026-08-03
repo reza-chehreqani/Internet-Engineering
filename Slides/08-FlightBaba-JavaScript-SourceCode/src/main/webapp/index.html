@@ -1,0 +1,127 @@
+<html>
+<head>
+<title>UTAir Homepage</title>
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css"
+	href="fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css" href="vendor/animate/animate.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css"
+	href="vendor/select2/select2.min.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css"
+	href="vendor/perfect-scrollbar/perfect-scrollbar.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css" href="css/util.css">
+<link rel="stylesheet" type="text/css" href="css/main.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css" href="css/styles.css" media="all" />
+<link rel="stylesheet" type="text/css" href="css/demo.css" media="all" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script
+	src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+
+</head>
+<body>
+	<script>
+		function loadFlightSeatsIntoElement(url, elementId) {
+		  fetch('flights/' + url)
+		    .then(response => {
+		      if (!response.ok) {
+		        throw new Error('HTTP error! Status: ${response.status}');
+		      }
+		      return response.json();
+		    })
+		    .then(data => {
+		      const element = document.getElementById(elementId);
+		      element.innerHTML = data.availableSeats;
+		    })
+		    .catch(error => {
+		      console.error('Error fetching data:', error);
+		    });
+		}
+	</script>
+	<nav class="navbar navbar-inverse">
+		<div class="container-fluid">
+			<div class="navbar-header">
+				<a class="navbar-brand" href="#">UTAIR</a>
+			</div>
+			<ul class="nav navbar-nav">
+				<li class="active"><a href="#">Home</a></li>
+				<li class="dropdown"><a class="dropdown-toggle"
+					data-toggle="dropdown" href="#">Today <span class="caret"></span></a>
+					<ul class="dropdown-menu">
+						<li><a href="#">All</a></li>
+						<li><a href="#">Arrival</a></li>
+						<li><a href="#">Departure</a></li>
+					</ul></li>
+				<li><a href="#">Book</a></li>
+			</ul>
+			<ul class="nav navbar-nav navbar-right">
+				<li><a href="#"><span class="glyphicon glyphicon-user"></span>
+						Sign Up</a></li>
+				<li><a href="#"><span class="glyphicon glyphicon-log-in"></span>
+						Login</a></li>
+			</ul>
+		</div>
+	</nav>
+	</br>
+<div class="container">
+	<div id="fdw-pricing-table">
+		<div class="plan plan1">
+			<div class="header">Beijing</div>
+			<div class="price">$59</div>
+			<div class="monthly">Round Trip</div>
+			<ul>
+				<li>Dinner and Breakfast</li>
+				<li id="firstOption"></li>
+			</ul>
+			<a class="signup" href="buy.jsp?destination=Beijing">Buy</a>
+		</div>
+		<div class="plan plan2 popular-plan">
+			<div class="header">Toronto</div>
+			<div class="price">$890</div>
+			<div class="monthly">Round Trip</div>
+			<ul>
+				<li>Breakfast, Lunch, and Dinner</li>
+				<li id="secondOption"></li>
+			</ul>
+			<a class="signup" href="buy.jsp?destination=Toronto">Buy</a>
+		</div>
+		<div class="plan plan3">
+			<div class="header">Barcelona</div>
+			<div class="price">$275</div>
+			<div class="monthly">Round Trip</div>
+			<ul>
+				<li>Dinner and Breakfast</li>
+				<li id="thirdOption"></li>
+			</ul>
+			<a class="signup" href="buy.jsp?destination=Barcelona">Buy</a>
+		</div>
+		<div class="plan plan4">
+			<div class="header">Paris</div>
+			<div class="price">$325</div>
+			<div class="monthly">Round Trip</div>
+			<ul>
+				<li>Breakfast and Lunch</li>
+				<li id="fourthOption"></li>
+			</ul>
+			<a class="signup" href="buy.jsp?destination=Paris">Buy</a>
+		</div>
+	</div>
+</div>
+<script>
+loadFlightSeatsIntoElement('Beijing', 'firstOption');
+loadFlightSeatsIntoElement('Toronto', 'secondOption');
+loadFlightSeatsIntoElement('Barcelona', 'thirdOption');
+loadFlightSeatsIntoElement('Paris', 'fourthOption');
+</script>
+
+</body>
+</html>
